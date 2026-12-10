@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-063053-82FE-MuneyGilbreathComponentMaximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 5$, is $\\max_{S\\in\\mathcal G_n}\\#\\operatorname{comp}(K_S)=2^{n-4}$? Equivalently, for each such $n$, does every $S\\in\\mathcal G_n$ have at most $2^{n-4}$ runs, with at least one $S\\in\\mathcal G_n$ attaining that count?",
+          "title": "Muney’s open question on the maximum number of Gilbreath extension components",
+          "value": "The problem asks for a sharp bound on how many separate runs the valid extension set can split into as the prefix length grows."
+        },
+        "zh": {
+          "statement": "对于每个整数 $n\\ge 5$，是否都有 $\\max_{S\\in\\mathcal G_n}\\#\\operatorname{comp}(K_S)=2^{n-4}$？也就是说，在每个这样的长度 $n$，是否所有 $S\\in\\mathcal G_n$ 的极大段数都至多为 $2^{n-4}$，且至少有一个 $S\\in\\mathcal G_n$ 达到这个段数？",
+          "title": "Muney 的 Gilbreath 有效延拓集最大分支数问题",
+          "value": "这道题要求确定有效延拓集的分支数如何随原序列长度增长，并给出可达到的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Leila Muney"
+        ],
+        "locator": "§16, Open questions, item (4), printed p. 29 (PDF p. 29).",
+        "path": "README.md",
+        "prior_credit": "Muney posed §16(4), proved attainment by the family V_n in Theorem 35, and reported verification through n = 10. The pinned TrureTuring theorem proves the uniform upper bound and formalizes the attainment statement.",
+        "revision": "874bb8beca6dd194642d3ed3e8a6ac800aa934ed",
+        "sha256": "45da565bfb192b551ee586bcb29dc238f163874a0c8f7b2cb4b128a4be75a00c"
+      },
+      "state": "preparing",
+      "target_digest": "f6ae62665d1676fe5973af7221985fdf0e86e3d054a2441cefc704f7c55f2157"
+    }
+  }
 }
