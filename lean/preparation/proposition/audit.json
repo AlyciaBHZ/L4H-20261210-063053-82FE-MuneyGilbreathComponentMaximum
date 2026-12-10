@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The top row is kept as data. At r = n−1 the bottom row has one entry, and the row predicate includes it.",
+      "clause": "difference-triangle",
+      "conclusion": "In every required row, head? = some 1 states that the leftmost entry exists and equals one, as in the paper.",
+      "definitions": "Row zero is the input list. Zipping a row with its tail forms adjacent absolute differences in source order and the row recursion iterates that operation.",
+      "dependencies": "The target uses List.zipWith, List.tail, integer absolute value and List.head? from Mathlib's Lean environment.",
+      "hypotheses": "The input is an integer list. The row predicate uses 0 < r and r < s.length, precisely the range of positive rows with a leftmost entry.",
+      "nonvacuity": "At n ≥ 5 the positive row range is nonempty and each index in that range has a row of length n−r.",
+      "quantifiers": "The recurrence covers rows b from 1 through n−1 and all existing positions a from 1 through n−b. The test quantifies over those same positive row indices.",
+      "scope_and_credit": "These definitions encode the difference triangle and left-edge condition given by Muney in §1, p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tail equation requires two initial entries, which is compatible with every eligible length n ≥ 5.",
+      "clause": "eligible-prefixes",
+      "conclusion": "A list satisfies admissible n exactly when its corresponding integer sequence lies in Muney's family G_n.",
+      "definitions": "List.Pairwise with x < y is strict increase in list order. The tail witness identifies the first two entries as 2 and 3.",
+      "dependencies": "The family predicate uses list length, Pairwise, integer order and the local isGilbreath definition.",
+      "hypotheses": "Length n, strict increase, the initial pair and the Gilbreath condition all occur in the conjunction that defines admissibility.",
+      "nonvacuity": "Muney's Lemma 33 places V_n in G_n for every n ≥ 5, giving an eligible sequence at each length.",
+      "quantifiers": "For each natural length n the predicate is defined on all lists of integers and checks equality of the actual length to n.",
+      "scope_and_credit": "The initial pair and strict increase are the normalization in Muney §1, p. 2, and apply to the prefix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The literal integer domain permits k = s_n or k < s_n whenever the appended list satisfies the Gilbreath condition.",
+      "clause": "valid-integer-extensions",
+      "conclusion": "The set comprehension has exactly the membership condition of K_S in Muney §1. Its ambient type is Set ℤ.",
+      "definitions": "Appending the singleton list [k] places k at the final position. Membership tests isGilbreath on that extended list.",
+      "dependencies": "The only local dependency for this set comprehension is isGilbreath, applied after list append.",
+      "hypotheses": "The original prefix satisfies the family predicate. Membership of k then requires the Gilbreath property of the appended list.",
+      "nonvacuity": "The attained positive component count in Theorem 35 gives nonempty extension sets for V_n at each eligible length.",
+      "quantifiers": "The binder in the set comprehension ranges over all integers k, for each fixed eligible prefix s.",
+      "scope_and_credit": "Muney distinguishes K_S from its increasing subset K_S^+ in §1.2. The question in §16(4) uses K_S.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal endpoints give a singleton when that point belongs to X and its two step-two neighbors are absent.",
+      "clause": "maximal-step-two-runs",
+      "conclusion": "In the step-two lattice the endpoint conditions identify exactly the maximal runs, with each run represented by its unique endpoints.",
+      "definitions": "An endpoint pair obeys a ≤ b and b−a even. Every integer between the endpoints of the same parity belongs to X, and a−2 and b+2 are absent.",
+      "dependencies": "The definition uses integer remainder modulo two, order and set membership. Natural cardinality of the resulting pairs is used for the count.",
+      "hypotheses": "The run definition is evaluated for the finite set of a single parity established by the target's geometry conjunct.",
+      "nonvacuity": "The membership condition at z = a and z = b includes both endpoints. On a nonempty finite X each point lies on a run that reaches endpoint boundaries.",
+      "quantifiers": "The endpoints and intermediate points are integers. The interior membership condition covers every point between the endpoints in their residue class.",
+      "scope_and_credit": "The step-two meaning of component follows Muney §13, p. 24, and the single-run distance example is consistent with it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton component has a finite endpoint representation. The finite-run conjunct ensures the count is meaningful under Set.ncard.",
+      "clause": "finite-one-parity-geometry",
+      "conclusion": "Finite K_S gives finitely many possible endpoint pairs since each endpoint belongs to K_S. This justifies using natural cardinality as a component count.",
+      "definitions": "Geometry comprises finiteness of the extension set, a common remainder modulo two, and finiteness of the endpoint-pair set.",
+      "dependencies": "Muney's Corollary 3 bounds K_S in an integer interval and Corollary 5 gives a single parity class. The endpoints lie in the finite integer set.",
+      "hypotheses": "Only length n ≥ 5 and prefix admissibility are assumed in the universal branch. The geometry conjunct is part of its required conclusion.",
+      "nonvacuity": "For V_n, Lemma 33 supplies eligibility and Theorem 35 the positive count at each length. Geometry holds for the witness as well as for every eligible prefix.",
+      "quantifiers": "For every eligible s at each length n ≥ 5, the bound branch requires extensionGeometry s. The same geometry is required of the attained witness.",
+      "scope_and_credit": "The paper establishes boundedness and parity in §§2–3. The frozen target makes both facts and the derived finite endpoint set explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 5 the asserted bound is 2. The guard n ≥ 5 makes the natural subtraction n−4 agree with the source exponent.",
+      "clause": "universal-upper-bound",
+      "conclusion": "Every eligible prefix has at most 2^(n−4) components. The comparison uses natural numbers for the cardinality and the exponent.",
+      "definitions": "Muney's maximum is expressed through the upper-bound conjunct for the step-two component count, paired with the attainment conjunct.",
+      "dependencies": "The frozen target imports Mathlib. The cited TrureTuring result at the pinned revision supplies the uniform bound, including lengths beyond the paper's computation.",
+      "hypotheses": "The universal implication assumes the source length threshold and family membership. Geometry and the count comparison are asserted together.",
+      "nonvacuity": "The adjoining existential conjunct and Muney's family V_n supply eligible prefixes, so the maximum characterization has an actual attaining instance.",
+      "quantifiers": "For every n ≥ 5 the implication quantifies over every integer list satisfying admissible n, including all sequences in G_n.",
+      "scope_and_credit": "Muney §16(4) asks for the equality and records verification through n = 10. The cited TrureTuring declaration supplies the all-length upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes n = 5, where the source's V_5 has two components. A specific attaining witness is required at all later lengths as well.",
+      "clause": "attainment-at-each-length",
+      "conclusion": "The equality of the witness's count to 2^(n−4) makes the stated upper bound a maximum for every eligible length.",
+      "definitions": "The witness satisfies admissible n and extensionGeometry, and its maximal-run count equals the same power appearing in the universal bound.",
+      "dependencies": "Together with the universal upper bound, any witness of the displayed equality identifies the maximum. The pinned Lean theorem formalizes both branches.",
+      "hypotheses": "Only the length condition n ≥ 5 is assumed for the witness branch. Eligibility, finite one-parity geometry and equality are all established for the chosen list.",
+      "nonvacuity": "Definition 31 explicitly constructs V_n. Lemma 33 proves eligibility and Theorem 35 proves the exact positive count for every eligible n.",
+      "quantifiers": "The existential witness occurs under the outer quantifier for n ≥ 5, so one eligible prefix is required for each length.",
+      "scope_and_credit": "Muney owns the attaining family and the attainment proof in §13. TrureTuring supplies the formal proof of the fixed conjunction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f97963f5f832ad9954633ebae4140e6df96dcaaed9787597b894b564f4663f52",
+  "repository": "lean4human/L4H-20261210-063053-82FE-MuneyGilbreathComponentMaximum",
+  "reviewer_operation": "site-review-pBHYCYbl5aSdJSUQ6N-W9ehMh_8q3JVKve_hMK4capo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the complete frozen bilingual question and the mathematical scope of Muney §16(4). It accounts for the triangle and its left-edge condition, membership in G_n, the full integer set K_S, maximal step-two runs and the finite single-parity geometry that makes their count meaningful. At each n ≥ 5 the target asserts the uniform upper bound and an eligible witness of equality. The paper supplies the witness in Theorem 35 and reports computations through n = 10. The fixed TrureTuring result proves the conjunction, with the uniform bound for all eligible lengths.",
+  "source_digest": "45da565bfb192b551ee586bcb29dc238f163874a0c8f7b2cb4b128a4be75a00c",
+  "target_id": "proposition"
+}

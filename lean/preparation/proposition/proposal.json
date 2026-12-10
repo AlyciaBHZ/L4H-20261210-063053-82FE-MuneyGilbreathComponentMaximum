@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer sequence $S=(s_1,\\ldots,s_n)$, set $s_a^{(0)}=s_a$ and $s_a^{(b)}=\\lvert s_{a+1}^{(b-1)}-s_a^{(b-1)}\\rvert$ for $1\\le b\\le n-1$ and $1\\le a\\le n-b$. The sequence is Gilbreath if $s_1^{(b)}=1$ for every $1\\le b\\le n-1$.",
+      "id": "difference-triangle",
+      "lean_fragment": "def MuneyGilbreath.difference (s : List ℤ) : List ℤ :=\n  List.zipWith (fun x y => |y - x|) s s.tail\n\ndef MuneyGilbreath.row (s : List ℤ) : ℕ → List ℤ\n  | 0 => s\n  | r + 1 => MuneyGilbreath.difference (MuneyGilbreath.row s r)\n\ndef MuneyGilbreath.isGilbreath (s : List ℤ) : Prop :=\n  ∀ r : ℕ, 0 < r → r < s.length → (MuneyGilbreath.row s r).head? = some 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal G_n$ be the strictly increasing Gilbreath integer sequences of length $n$ with $(s_1,s_2)=(2,3)$.",
+      "id": "eligible-prefixes",
+      "lean_fragment": "def MuneyGilbreath.admissible (n : ℕ) (s : List ℤ) : Prop :=\n  s.length = n ∧ s.Pairwise (fun x y => x < y) ∧\n    (∃ tail : List ℤ, s = 2 :: 3 :: tail) ∧ MuneyGilbreath.isGilbreath s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $S\\in\\mathcal G_n$ let $K_S=\\{k\\in\\mathbb Z:(s_1,\\ldots,s_n,k)\\text{ is Gilbreath}\\}$. The appended value $k$ can be any integer.",
+      "id": "valid-integer-extensions",
+      "lean_fragment": "def MuneyGilbreath.validExtensions (s : List ℤ) : Set ℤ :=\n  {k | MuneyGilbreath.isGilbreath (s ++ [k])}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite set $X$ of integers of a single parity, let $\\#\\operatorname{comp}(X)$ count the maximal runs of common difference $2$, including singleton runs.",
+      "id": "maximal-step-two-runs",
+      "lean_fragment": "def MuneyGilbreath.maximalStepTwoRuns (X : Set ℤ) : Set (ℤ × ℤ) :=\n  {ab | ab.1 ≤ ab.2 ∧ (ab.2 - ab.1) % 2 = 0 ∧\n    (∀ z : ℤ, ab.1 ≤ z → z ≤ ab.2 → (z - ab.1) % 2 = 0 → z ∈ X) ∧\n    ab.1 - 2 ∉ X ∧ ab.2 + 2 ∉ X}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite set $X$ of integers of a single parity, let $\\#\\operatorname{comp}(X)$ count the maximal runs of common difference $2$, including singleton runs.",
+      "id": "finite-one-parity-geometry",
+      "lean_fragment": "def MuneyGilbreath.oneParity (X : Set ℤ) : Prop :=\n  ∃ p : ℤ, ∀ x ∈ X, x % 2 = p % 2\n\ndef MuneyGilbreath.extensionGeometry (s : List ℤ) : Prop :=\n  (MuneyGilbreath.validExtensions s).Finite ∧ MuneyGilbreath.oneParity (MuneyGilbreath.validExtensions s) ∧\n    (MuneyGilbreath.maximalStepTwoRuns (MuneyGilbreath.validExtensions s)).Finite\n\nnoncomputable def MuneyGilbreath.stepTwoRunCount (X : Set ℤ) : ℕ :=\n  (MuneyGilbreath.maximalStepTwoRuns X).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 5$, is $\\max_{S\\in\\mathcal G_n}\\#\\operatorname{comp}(K_S)=2^{n-4}$? Equivalently, for each such $n$, does every $S\\in\\mathcal G_n$ have at most $2^{n-4}$ runs",
+      "id": "universal-upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 5 ≤ n →\n    (∀ s : List ℤ, MuneyGilbreath.admissible n s →\n      MuneyGilbreath.extensionGeometry s ∧\n        MuneyGilbreath.stepTwoRunCount (MuneyGilbreath.validExtensions s) ≤ 2 ^ (n - 4)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 5$, is $\\max_{S\\in\\mathcal G_n}\\#\\operatorname{comp}(K_S)=2^{n-4}$? Equivalently, for each such $n$, does every $S\\in\\mathcal G_n$ have at most $2^{n-4}$ runs, with at least one $S\\in\\mathcal G_n$ attaining that count?",
+      "id": "attainment-at-each-length",
+      "lean_fragment": "    (∃ s : List ℤ, MuneyGilbreath.admissible n s ∧ MuneyGilbreath.extensionGeometry s ∧\n      MuneyGilbreath.stepTwoRunCount (MuneyGilbreath.validExtensions s) = 2 ^ (n - 4))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-874bb8beca6dd194642d3ed3e8a6ac800aa934ed",
+  "reading": {
+    "en": {
+      "contribution": "The target characterizes the exact maximum by requiring a uniform upper bound and an attaining prefix at every eligible length. It makes finiteness and a single parity explicit so the component count is well defined.",
+      "credit": "Leila Muney posed §16(4) in arXiv:2606.23721v2 and proved attainment in Theorem 35. The pinned TrureTuring theorem GilbreathExtension.result proves the uniform bound and formalizes attainment.",
+      "motivation": "A finite Gilbreath prefix can have holes in its valid-extension set. Counting the resulting maximal runs measures how fragmented that set can become as the prefix length grows.",
+      "statement": "For every integer $n\\ge 5$, is $\\max_{S\\in\\mathcal G_n}\\#\\operatorname{comp}(K_S)=2^{n-4}$? Equivalently, for each such $n$, does every $S\\in\\mathcal G_n$ have at most $2^{n-4}$ runs, with at least one $S\\in\\mathcal G_n$ attaining that count?",
+      "title": "Muney’s open question on the maximum number of Gilbreath extension components"
+    },
+    "zh": {
+      "contribution": "Lean 目标逐个长度要求统一上界及达到该上界的实例，并显式要求有效延拓集有限、所有元素同奇偶且极大段数有限。",
+      "credit": "Leila Muney 在 arXiv:2606.23721v2 第 16 节第（4）问提出该问题，并在定理 35 证明达到性。固定版本的 TrureTuring 声明 GilbreathExtension.result 给出统一上界及达到性的形式化证明。",
+      "motivation": "有限 Gilbreath 序列的有效延拓集可能有空缺。计算公差为二的极大连续段个数，可以衡量延拓集随原序列长度增长时最多能分成多少段。",
+      "statement": "对于每个整数 $n\\ge 5$，是否都有 $\\max_{S\\in\\mathcal G_n}\\#\\operatorname{comp}(K_S)=2^{n-4}$？也就是说，在每个这样的长度 $n$，是否所有 $S\\in\\mathcal G_n$ 的极大段数都至多为 $2^{n-4}$，且至少有一个 $S\\in\\mathcal G_n$ 达到这个段数？",
+      "title": "Muney 的 Gilbreath 有效延拓集最大分支数问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-063053-82FE-MuneyGilbreathComponentMaximum",
+  "review_scope": {
+    "boundary_cases": "The source threshold includes n = 5 and gives a bound of two there. The bottom row is tested and the endpoint condition counts an isolated element once.",
+    "correspondence": {
+      "conclusion": "Every eligible prefix has finite single-parity extension geometry and at most the proposed number of components. Some eligible prefix with that geometry attains the count at each length.",
+      "correspondence": "Under the finite geometry, endpoint pairs count exactly the step-two runs in K_S. A universal bound and a witness at that bound express the maximum in the frozen manuscript.",
+      "definitions": "The target implements the adjacent absolute-difference triangle, the left-edge test, strictly increasing prefixes starting with (2,3), arbitrary integer appendages, and the literal maximal runs of step two.",
+      "hypotheses": "The outer condition is n ≥ 5. The universal branch takes a length-n integer list that is strictly increasing, has the prescribed first two terms and is Gilbreath.",
+      "reviewer": "site-review-pBHYCYbl5aSdJSUQ6N-W9ehMh_8q3JVKve_hMK4capo",
+      "scope": "The original finite problem uses the entire valid-extension set and asks for the exact maximum at each eligible length. Muney's Theorem 35 proves attainment and the pinned TrureTuring declaration gives the full conjunction.",
+      "source_statement": "Muney's §16(4), arXiv:2606.23721v2, p. 29, asks whether the maximum component count of K_S over S in G_n equals 2^(n−4) for each n ≥ 5."
+    },
+    "dependencies": "The target imports Mathlib and defines its own predicates. A separate proof cites GilbreathExtension.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "domains": "Lean uses List ℤ for prefixes and Set ℤ for extensions. Lengths and counts are natural numbers, and the guard n ≥ 5 preserves the source's positive integer range and exponent.",
+    "nonvacuity": "Muney's Definition 31, Lemma 33 and Theorem 35 give V_n, an eligible witness that attains the proposed maximum for every n ≥ 5.",
+    "preparer": "site-publication-874bb8beca6dd194642d3ed3e8a6ac800aa934ed",
+    "reviewer": "site-review-pBHYCYbl5aSdJSUQ6N-W9ehMh_8q3JVKve_hMK4capo",
+    "source_sha256": "45da565bfb192b551ee586bcb29dc238f163874a0c8f7b2cb4b128a4be75a00c",
+    "target_digest": "f6ae62665d1676fe5973af7221985fdf0e86e3d054a2441cefc704f7c55f2157"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leila Muney"
+    ],
+    "locator": "§16, Open questions, item (4), printed p. 29 (PDF p. 29).",
+    "path": "README.md",
+    "prior_credit": "Muney posed §16(4), proved attainment by the family V_n in Theorem 35, and reported verification through n = 10. The pinned TrureTuring theorem proves the uniform upper bound and formalizes the attainment statement.",
+    "revision": "874bb8beca6dd194642d3ed3e8a6ac800aa934ed",
+    "sha256": "45da565bfb192b551ee586bcb29dc238f163874a0c8f7b2cb4b128a4be75a00c"
+  },
+  "source_digest": "45da565bfb192b551ee586bcb29dc238f163874a0c8f7b2cb4b128a4be75a00c",
+  "sources": {
+    "README.md": {
+      "sha256": "45da565bfb192b551ee586bcb29dc238f163874a0c8f7b2cb4b128a4be75a00c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- These definitions mirror the pinned TrureTuring development GilbreathExtension. -/\n\ndef MuneyGilbreath.difference (s : List ℤ) : List ℤ :=\n  List.zipWith (fun x y => |y - x|) s s.tail\n\ndef MuneyGilbreath.row (s : List ℤ) : ℕ → List ℤ\n  | 0 => s\n  | r + 1 => MuneyGilbreath.difference (MuneyGilbreath.row s r)\n\ndef MuneyGilbreath.isGilbreath (s : List ℤ) : Prop :=\n  ∀ r : ℕ, 0 < r → r < s.length → (MuneyGilbreath.row s r).head? = some 1\n\ndef MuneyGilbreath.admissible (n : ℕ) (s : List ℤ) : Prop :=\n  s.length = n ∧ s.Pairwise (fun x y => x < y) ∧\n    (∃ tail : List ℤ, s = 2 :: 3 :: tail) ∧ MuneyGilbreath.isGilbreath s\n\ndef MuneyGilbreath.validExtensions (s : List ℤ) : Set ℤ :=\n  {k | MuneyGilbreath.isGilbreath (s ++ [k])}\n\n/-- Pairs of left and right endpoints of maximal runs with gap two. -/\ndef MuneyGilbreath.maximalStepTwoRuns (X : Set ℤ) : Set (ℤ × ℤ) :=\n  {ab | ab.1 ≤ ab.2 ∧ (ab.2 - ab.1) % 2 = 0 ∧\n    (∀ z : ℤ, ab.1 ≤ z → z ≤ ab.2 → (z - ab.1) % 2 = 0 → z ∈ X) ∧\n    ab.1 - 2 ∉ X ∧ ab.2 + 2 ∉ X}\n\ndef MuneyGilbreath.oneParity (X : Set ℤ) : Prop :=\n  ∃ p : ℤ, ∀ x ∈ X, x % 2 = p % 2\n\ndef MuneyGilbreath.extensionGeometry (s : List ℤ) : Prop :=\n  (MuneyGilbreath.validExtensions s).Finite ∧ MuneyGilbreath.oneParity (MuneyGilbreath.validExtensions s) ∧\n    (MuneyGilbreath.maximalStepTwoRuns (MuneyGilbreath.validExtensions s)).Finite\n\nnoncomputable def MuneyGilbreath.stepTwoRunCount (X : Set ℤ) : ℕ :=\n  (MuneyGilbreath.maximalStepTwoRuns X).ncard\n\n/-- The uniform upper bound and its attainment at each eligible length. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 5 ≤ n →\n    (∀ s : List ℤ, MuneyGilbreath.admissible n s →\n      MuneyGilbreath.extensionGeometry s ∧\n        MuneyGilbreath.stepTwoRunCount (MuneyGilbreath.validExtensions s) ≤ 2 ^ (n - 4)) ∧\n    (∃ s : List ℤ, MuneyGilbreath.admissible n s ∧ MuneyGilbreath.extensionGeometry s ∧\n      MuneyGilbreath.stepTwoRunCount (MuneyGilbreath.validExtensions s) = 2 ^ (n - 4))\n",
+    "state": "preparing",
+    "target_digest": "f6ae62665d1676fe5973af7221985fdf0e86e3d054a2441cefc704f7c55f2157"
+  },
+  "target_id": "proposition"
+}
