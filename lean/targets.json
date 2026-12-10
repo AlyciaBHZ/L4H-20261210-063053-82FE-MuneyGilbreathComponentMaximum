@@ -24,6 +24,30 @@
           "value": "这道题要求确定有效延拓集的分支数如何随原序列长度增长，并给出可达到的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The source threshold includes n = 5 and gives a bound of two there. The bottom row is tested and the endpoint condition counts an isolated element once.",
+        "correspondence": {
+          "conclusion": "Every eligible prefix has finite single-parity extension geometry and at most the proposed number of components. Some eligible prefix with that geometry attains the count at each length.",
+          "correspondence": "Under the finite geometry, endpoint pairs count exactly the step-two runs in K_S. A universal bound and a witness at that bound express the maximum in the frozen manuscript.",
+          "definitions": "The target implements the adjacent absolute-difference triangle, the left-edge test, strictly increasing prefixes starting with (2,3), arbitrary integer appendages, and the literal maximal runs of step two.",
+          "hypotheses": "The outer condition is n ≥ 5. The universal branch takes a length-n integer list that is strictly increasing, has the prescribed first two terms and is Gilbreath.",
+          "reviewer": "site-review-pBHYCYbl5aSdJSUQ6N-W9ehMh_8q3JVKve_hMK4capo",
+          "scope": "The original finite problem uses the entire valid-extension set and asks for the exact maximum at each eligible length. Muney's Theorem 35 proves attainment and the pinned TrureTuring declaration gives the full conjunction.",
+          "source_statement": "Muney's §16(4), arXiv:2606.23721v2, p. 29, asks whether the maximum component count of K_S over S in G_n equals 2^(n−4) for each n ≥ 5."
+        },
+        "dependencies": "The target imports Mathlib and defines its own predicates. A separate proof cites GilbreathExtension.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "domains": "Lean uses List ℤ for prefixes and Set ℤ for extensions. Lengths and counts are natural numbers, and the guard n ≥ 5 preserves the source's positive integer range and exponent.",
+        "evidence": {
+          "audit_sha256": "fb5cc774d852db836581ec48858b98580b5cd4456deedd67ea34e2e6a2b548cc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f97963f5f832ad9954633ebae4140e6df96dcaaed9787597b894b564f4663f52"
+        },
+        "nonvacuity": "Muney's Definition 31, Lemma 33 and Theorem 35 give V_n, an eligible witness that attains the proposed maximum for every n ≥ 5.",
+        "preparer": "site-publication-874bb8beca6dd194642d3ed3e8a6ac800aa934ed",
+        "reviewer": "site-review-pBHYCYbl5aSdJSUQ6N-W9ehMh_8q3JVKve_hMK4capo",
+        "source_sha256": "45da565bfb192b551ee586bcb29dc238f163874a0c8f7b2cb4b128a4be75a00c",
+        "target_digest": "f6ae62665d1676fe5973af7221985fdf0e86e3d054a2441cefc704f7c55f2157"
+      },
       "source": {
         "authors": [
           "Leila Muney"
@@ -34,7 +58,7 @@
         "revision": "874bb8beca6dd194642d3ed3e8a6ac800aa934ed",
         "sha256": "45da565bfb192b551ee586bcb29dc238f163874a0c8f7b2cb4b128a4be75a00c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f6ae62665d1676fe5973af7221985fdf0e86e3d054a2441cefc704f7c55f2157"
     }
   }
